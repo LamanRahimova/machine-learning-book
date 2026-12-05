@@ -4,7 +4,7 @@ Companion code and datasets for the book **Machine Learning: A Practical Introdu
 
 **Author:** Laman Rahimova
 
-> Status: work in progress. Chapters are added as the book is written. Licence: not yet chosen. Until a licence is added, all rights are reserved.
+> **Licence:** the code, apps, scripts and synthetic datasets in this repository are released under the [MIT License](LICENSE). The text and figures of the book itself are not part of this repository and remain © 2026 Laman Rahimova, all rights reserved.
 
 ## Contents
 
