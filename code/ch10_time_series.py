@@ -32,7 +32,7 @@ print("...")
 print(yearly.tail(3))
 
 # %% by_month
-print(y.groupby(y.index.month).mean().round(0).to_frame("avg_gwh").T)
+print(y.groupby(y.index.month).mean().round(0).to_frame("avg_gwh").T.to_string())
 
 # %% setup
 s = setup(data=y, fh=12, fold=3, session_id=42, verbose=False)
