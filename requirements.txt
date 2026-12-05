@@ -2,4 +2,5 @@
 # PyCaret 3.3.2 supports Python 3.9, 3.10 and 3.11 only.
 pycaret==3.3.2
 six            # missing dependency of PyCaret 3.3.2; without it, import fails
+statsmodels<0.15  # statsmodels 0.15 breaks the ETS model in PyCaret 3.3.2 (Chapter 10)
 jupyterlab

@@ -20,8 +20,8 @@ Companion code and datasets for the book **Machine Learning: A Practical Introdu
 | 3 About the Book | `code/ch03_check_setup.py` | — |
 | 4 Introduction to ML | `code/ch04_intro.py`, `code/ch04_exercises.py` | generated in the code |
 | 5 Regression | `code/ch05_regression.py`, `code/ch05_exercises.py` | `data/insurance_charges.csv` |
-| 6 Classification | coming soon | `data/loan_default.csv` |
-| 7 Clustering | coming soon | `data/retail_customers.csv` |
+| 6 Classification | `code/ch06_classification.py`, `code/ch06_exercises.py` | `data/loan_default.csv` |
+| 7 Clustering | `code/ch07_clustering.py`, `code/ch07_exercises.py` | `data/retail_customers.csv` |
 | 8 Anomaly Detection | coming soon | `data/supplier_invoices.csv` |
 | 9 Natural Language Processing | coming soon | `data/bank_complaints.csv` |
 | 10 Time Series Forecasting | coming soon | `data/electricity_demand.csv` |
@@ -54,6 +54,10 @@ pip install -r requirements.txt
 ```
 
 **Known issue:** a clean install of PyCaret 3.3.2 fails on `import pycaret.regression` with `ModuleNotFoundError: No module named 'six'`. `requirements.txt` already includes `six` to fix this.
+
+**Known issue:** statsmodels 0.15 (August 2026) breaks the ETS forecasting model in PyCaret 3.3.2 (`ETSResults.simulate() got an unexpected keyword argument 'random_state'`). `requirements.txt` pins `statsmodels<0.15`.
+
+**Known issue:** in PyCaret 3.3.2, `predict_model()` fails for k-means on new data (`Buffer dtype mismatch`). Chapter 7 shows a workaround.
 
 Always run the code from the repository's top folder, so that paths such as `data/insurance_charges.csv` work.
 
