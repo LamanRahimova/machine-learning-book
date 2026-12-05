@@ -39,17 +39,44 @@ openers = ["", "Hello, ", "Dear bank, ", "Good morning. ", "Hi, "]
 closers = ["Please fix this.", "I want a refund.", "This is not acceptable.", "Please call me back.",
            "I am thinking about moving to another bank.", "Thank you for your help.", ""]
 days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "the 3rd", "the 15th", "the 28th"]
+# Issues that can happen with any product: they make the task realistic and harder
+generic_issues = ["I was charged a fee that I did not expect", "nobody answers the phone at the call centre",
+                  "the interest rate is higher than I was promised", "my payment did not arrive on time",
+                  "the branch staff could not help me", "I waited for three weeks and got no answer",
+                  "the letter from the bank has wrong information", "money was taken from my account twice"]
+generic_details = ["I have been a customer for {num} days", "this happened on {day}", "the amount was {amt} dollars",
+                   "I called four times", "my friend had the same problem"]
+hints = {"credit_card": ["about my card", "on my card statement", "for my credit card"],
+         "mortgage": ["about my home loan", "for the house", "on my mortgage account"],
+         "savings_account": ["on my deposit", "in my savings", "on my savings account"],
+         "mobile_app": ["in the app", "on my phone", "in online banking"],
+         "personal_loan": ["about my loan", "for my car loan", "on the loan account"]}
+cross = ["I also have a credit card with you.", "My mortgage is with you as well.",
+         "I use the mobile app every day.", "I also have a savings account here.", "I also took a loan last year."]
+def fill(x):
+    x = x.format(amt=int(rng.integers(20, 2000)), day=rng.choice(days), num=int(rng.integers(100, 9999)))
+    return x[0].upper() + x[1:]
 rows = []
+products = list(P)
 for i in range(1500):
-    prod = rng.choice(list(P))
+    prod = rng.choice(products)
     d = P[prod]
-    issue = rng.choice(d["issue"])
-    details = rng.choice(d["detail"], size=rng.integers(1, 3), replace=False)
-    det = ". ".join((lambda t: t[0].upper() + t[1:])(x.format(amt=int(rng.integers(20, 2000)), day=rng.choice(days), num=int(rng.integers(1000, 9999)))) for x in details)
+    kind = rng.choice(["specific", "mixed", "vague"], p=[0.55, 0.30, 0.15])
+    if kind == "specific":
+        issue = rng.choice(d["issue"])
+        details = [fill(x) for x in rng.choice(d["detail"] + generic_details, size=rng.integers(1, 3), replace=False)]
+    elif kind == "mixed":
+        issue = rng.choice(generic_issues) + " " + rng.choice(hints[prod])
+        details = [fill(rng.choice(d["detail"]))]
+    else:
+        issue = rng.choice(generic_issues) + " " + rng.choice(hints[prod])
+        details = [fill(rng.choice(generic_details))]
+    sentences = details + ([rng.choice(cross)] if rng.random() < 0.10 else [])
     op = rng.choice(openers)
     issue = issue if op.endswith(", ") else issue[0].upper() + issue[1:]
-    text = f"{op}{issue}. {det}. {rng.choice(closers)}".strip()
-    rows.append((f"CMP{i + 1:05d}", text, prod))
+    text = f"{op}{issue}. {'. '.join(x.rstrip('.') for x in sentences)}. {rng.choice(closers)}".strip()
+    label = prod if rng.random() > 0.03 else rng.choice(products)   # 3% mislabelled, as in real data
+    rows.append((f"CMP{i + 1:05d}", text, label))
 df = pd.DataFrame(rows, columns=["complaint_id", "text", "product"])
 df.to_csv("bank_complaints.csv", index=False)
-print(df.shape); print(df["product"].value_counts()); print(df.text.iloc[0])
+print(df.shape); print(df["product"].value_counts()); print(df.text.iloc[:3].tolist())
