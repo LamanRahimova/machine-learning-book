@@ -14,6 +14,7 @@ Companion code and datasets for the book **Machine Learning: A Practical Introdu
 | `scripts/` | The scripts that generated each dataset. Run them to recreate the data exactly. |
 | `code/` | The code of each chapter, split into `# %%` cells. Run the cells one by one in VS Code or JupyterLab, or run the whole file. |
 | `models/` | Saved models are written here when you run the chapter code. They are not stored in the repository. |
+| `apps/` | The Streamlit apps of Chapter 11, with their own `requirements.txt` and copies of the two models they use. |
 
 | Chapter | Code | Dataset |
 |---|---|---|
@@ -22,10 +23,10 @@ Companion code and datasets for the book **Machine Learning: A Practical Introdu
 | 5 Regression | `code/ch05_regression.py`, `code/ch05_exercises.py` | `data/insurance_charges.csv` |
 | 6 Classification | `code/ch06_classification.py`, `code/ch06_exercises.py` | `data/loan_default.csv` |
 | 7 Clustering | `code/ch07_clustering.py`, `code/ch07_exercises.py` | `data/retail_customers.csv` |
-| 8 Anomaly Detection | coming soon | `data/supplier_invoices.csv` |
-| 9 Natural Language Processing | coming soon | `data/bank_complaints.csv` |
-| 10 Time Series Forecasting | coming soon | `data/electricity_demand.csv` |
-| 11 Deployment | coming soon | models from Chapters 5 and 6 |
+| 8 Anomaly Detection | `code/ch08_anomaly.py`, `code/ch08_exercises.py` | `data/supplier_invoices.csv` |
+| 9 Natural Language Processing | `code/ch09_nlp.py`, `code/ch09_exercises.py` | `data/bank_complaints.csv` |
+| 10 Time Series Forecasting | `code/ch10_time_series.py`, `code/ch10_exercises.py` | `data/electricity_demand.csv` |
+| 11 Deployment | `apps/insurance_app.py`, `apps/loan_app.py`, `apps/solutions/` | models from Chapters 5 and 6 (copies in `apps/models/`) |
 
 ## Setup (Windows, macOS or Linux)
 
@@ -59,8 +60,20 @@ pip install -r requirements.txt
 
 **Known issue:** in PyCaret 3.3.2, `predict_model()` fails for k-means on new data (`Buffer dtype mismatch`). Chapter 7 shows a workaround.
 
+**Known issue (Chapter 11):** pyarrow 26 needs NumPy 2, but PyCaret 3.3.2 needs NumPy 1.26. Streamlit tables then fail with `ImportError: pyarrow requires NumPy 2.0 or newer`. `apps/requirements.txt` pins `pyarrow<26`.
+
+## Running the Chapter 11 apps
+
+```powershell
+uv pip install -r apps\requirements.txt
+streamlit run apps\insurance_app.py
+streamlit run apps\loan_app.py
+```
+
+To deploy on Streamlit Community Cloud, select **Python 3.11** under *Advanced settings* (PyCaret 3.3.2 does not support newer versions) and use `apps/insurance_app.py` or `apps/loan_app.py` as the file path. Chapter 11 explains every step.
+
 Always run the code from the repository's top folder, so that paths such as `data/insurance_charges.csv` work.
 
 ## Tested environment
 
-Python 3.11, PyCaret 3.3.2, scikit-learn 1.4.2, pandas 2.1.4, NumPy 1.26.4, Matplotlib 3.7.5, LightGBM 4.7.0 (Linux, 5 December 2026).
+Python 3.11, PyCaret 3.3.2, scikit-learn 1.4.2, pandas 2.1.4, NumPy 1.26.4, Matplotlib 3.7.5, LightGBM 4.7.0, statsmodels 0.14.6, Streamlit 1.68.0 (Linux, 5 December 2026).

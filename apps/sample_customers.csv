@@ -1,0 +1,6 @@
+age,sex,bmi,children,smoker,region
+52,male,28.3,2,no,east
+27,male,34.2,1,no,south
+47,male,35.0,1,yes,north
+23,male,30.6,4,no,east
+35,male,18.4,0,no,north

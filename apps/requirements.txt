@@ -1,0 +1,11 @@
+# Dependencies of the Chapter 11 apps (Streamlit Community Cloud reads this file).
+# Select Python 3.11 under "Advanced settings" when you deploy:
+# PyCaret 3.3.2 supports Python 3.9-3.11 only.
+pycaret==3.3.2
+scikit-learn==1.4.2   # same version as the one that saved the models
+pandas==2.1.4
+numpy==1.26.4
+six
+statsmodels<0.15
+streamlit==1.68.0
+pyarrow<26           # pyarrow 26 needs NumPy 2, but PyCaret 3.3.2 needs NumPy 1.26

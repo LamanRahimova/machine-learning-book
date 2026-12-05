@@ -1,0 +1,9 @@
+age,income,employment_years,loan_amount,term_months,debt_to_income,credit_score,late_payments_2y,home_ownership,purpose,default
+38,53800.0,8.6,11400.0,60,0.156,701,0,mortgage,debt_consolidation,0
+38,38900.0,3.4,25700.0,36,0.501,653,0,own,debt_consolidation,0
+24,73400.0,1.6,30400.0,48,0.347,748,0,mortgage,home_improvement,0
+41,17600.0,3.2,11000.0,48,0.349,701,0,rent,car,0
+48,37600.0,0.9,31300.0,48,0.522,715,0,rent,debt_consolidation,0
+63,21900.0,6.6,16000.0,12,0.441,783,1,own,debt_consolidation,0
+27,29200.0,6.7,16300.0,60,0.399,642,1,mortgage,car,0
+68,39100.0,2.6,10700.0,60,0.316,758,0,rent,car,0
