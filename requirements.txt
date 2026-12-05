@@ -1,0 +1,5 @@
+# Tested with Python 3.11 on 5 December 2026.
+# PyCaret 3.3.2 supports Python 3.9, 3.10 and 3.11 only.
+pycaret==3.3.2
+six            # missing dependency of PyCaret 3.3.2; without it, import fails
+jupyterlab
