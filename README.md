@@ -17,6 +17,8 @@ Companion code and datasets for the book **Machine Learning: A Practical Introdu
 
 | Chapter | Code | Dataset |
 |---|---|---|
+| 3 About the Book | `code/ch03_check_setup.py` | — |
+| 4 Introduction to ML | `code/ch04_intro.py`, `code/ch04_exercises.py` | generated in the code |
 | 5 Regression | `code/ch05_regression.py`, `code/ch05_exercises.py` | `data/insurance_charges.csv` |
 | 6 Classification | coming soon | `data/loan_default.csv` |
 | 7 Clustering | coming soon | `data/retail_customers.csv` |
@@ -27,19 +29,28 @@ Companion code and datasets for the book **Machine Learning: A Practical Introdu
 
 ## Setup (Windows, macOS or Linux)
 
-PyCaret 3.3.2 runs only on **Python 3.9, 3.10 or 3.11**. The book uses Python 3.11.
+PyCaret 3.3.2 runs only on **Python 3.9, 3.10 or 3.11**. The book uses Python 3.11. Chapter 3 of the book explains every step in detail.
 
-```bash
-# 1. Create and activate a virtual environment with Python 3.11
-py -3.11 -m venv .venv           # Windows
-.venv\Scripts\activate           # Windows
-# python3.11 -m venv .venv && source .venv/bin/activate   # macOS / Linux
+**Option A (recommended): uv.** uv can download Python 3.11 for you.
 
-# 2. Install the packages
+```powershell
+# Windows PowerShell: install uv (official command from docs.astral.sh/uv), then reopen PowerShell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# in the repository folder
+uv venv --python 3.11
+.venv\Scripts\activate            # macOS / Linux: source .venv/bin/activate
+uv pip install -r requirements.txt
+python code/ch03_check_setup.py
+```
+
+**Option B: python.org installer.** Python 3.11.9 is the last 3.11 release with a Windows installer.
+
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-
-# 3. Run a chapter from the repository folder
-python code/ch05_regression.py
 ```
 
 **Known issue:** a clean install of PyCaret 3.3.2 fails on `import pycaret.regression` with `ModuleNotFoundError: No module named 'six'`. `requirements.txt` already includes `six` to fix this.
