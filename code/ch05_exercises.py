@@ -4,10 +4,21 @@
 import warnings, time
 warnings.filterwarnings("ignore")
 import pandas as pd
-from pycaret.regression import setup, create_model, tune_model, predict_model, pull
+from pycaret.regression import (setup, create_model, tune_model,
+                                predict_model, pull, get_config)
 pd.set_option("display.width", 88)
 df = pd.read_csv("data/insurance_charges.csv")
 s = setup(data=df, target="charges", train_size=0.8, session_id=42, verbose=False)
+
+# %% ex51
+import numpy as np
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+actual = np.array([11_000, 12_500, 26_000])
+predicted = np.array([10_000, 12_000, 30_000])
+mae = mean_absolute_error(actual, predicted)
+rmse = np.sqrt(mean_squared_error(actual, predicted))
+print(f"MAE  = {mae:,.2f}")
+print(f"RMSE = {rmse:,.2f}")
 
 # %% ex52
 lr = create_model("lr", verbose=False)
@@ -29,3 +40,11 @@ tuned = tune_model(gbr, optimize="MAE", n_iter=100, verbose=False)
 print(pull().loc[["Mean"], ["MAE", "RMSE", "R2"]])
 print(tuned)
 print(f"Search time: {time.time() - t0:.0f} seconds")
+
+# %% ex55
+names = get_config("X_train_transformed").columns
+importance = (pd.Series(gbr.feature_importances_, index=names)
+                .sort_values(ascending=False).round(3))
+print(importance)
+print()
+print(df.groupby(["smoker", df["bmi"] >= 30])["charges"].mean().round(0))
